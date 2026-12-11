@@ -1,0 +1,30 @@
+# Secrets and environment files
+.env
+.env.*
+.envrc
+credentials.json
+credentials.*.json
+secrets/
+secrets.*
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.netrc
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
