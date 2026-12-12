@@ -81,6 +81,29 @@ All eight LangSmith traces were verified. All seven returned answers were within
 - PEFT reached the recursion limit of 14 without a stop condition. The run failed with GraphRecursionError and produced no answer.
 - V2 did not reduce overall tool calls or execution time.
 
-## G. V3 comparison pending
+## G. Live V3 results
 
-V3 adds research stopping guidance after the PEFT failure and clarifies how to use and disclose unverified security reports after the LangGraph verdict was withheld. The recursion limit stays at 14. Filter by prompt_version equal to v3 and comparison_variant equal to improved, then select the new comparison_suite_id. Record the same duration measurement and check all eight turns for answer completion, tool counts, supported verdicts, and verified traces. V3 results are pending the live Colab execution.
+| Test | Tool calls | Words | Duration (s) | Verdict or behavior |
+| --- | ---: | ---: | ---: | --- |
+| LangGraph | 16 | 154 | 46.69 | Try first |
+| Follow-up | 2 | 126 | 22.21 | Comparison completed |
+| HTTPX | 12 | 123 | 34.53 | Avoid |
+| WordPress | 11 | 165 | 19.45 | Avoid |
+| Inaccessible repository | 6 | 39 | 12.61 | No verdict |
+| Unrelated request | 0 | 19 | 0.76 | Answered without tools |
+| Blessings | 7 | 104 | 19.86 | Avoid |
+| PEFT | 17 | N/A | 43.24 | GraphRecursionError |
+
+The suite recorded 71 tool calls, 199.35 seconds, seven completed answers, and eight verified traces. All returned answers were within 200 words.
+
+- PEFT again reached the recursion limit of 14 without a stop condition. Prompt-only termination guidance was insufficient.
+- Follow-up tool calls fell from seven in V1 to three in V2 and two in V3.
+- LangGraph returned **Try first** based on an official msgpack security advisory. Its response did not establish that the latest release was affected, so the verdict needs further evidence.
+- HTTPX continued to return **Avoid**.
+- Total execution time dropped from 242.01 seconds in V2 to 199.35 seconds in V3. Tool calls increased from 61 to 71.
+
+## H. V4 comparison pending
+
+V4 changes both the graph and the prompt. The graph enforces three tool-execution rounds per user turn and routes to a tool-free final-answer node after round three. The recursion limit remains 14. The prompt clarifies how to judge advisory applicability. Live V4 results are pending.
+
+Filter LangSmith by prompt_version equal to v4 and comparison_variant equal to improved, then select the new comparison_suite_id. Compare answer completion, tool calls, elapsed time, evidence supporting verdicts, and trace delivery separately.
