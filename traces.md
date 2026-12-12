@@ -58,13 +58,29 @@ All eight turns in the baseline suite recorded LangSmith traces. The findings be
 
 The agent asked the user to choose between encode/httpx and projectdiscovery/httpx even though the search results predominantly referred to the Python library.
 
-## F. Improved suite comparison
+## F. Live V2 results
 
-Filter LangSmith for prompt_version equal to v2 and comparison_variant equal to improved, then use comparison_suite_id to select a single suite. The baseline uses the original library-review thread IDs and has no revision label. Within the improved suite, the first review and its follow-up share one fresh thread.
+Filter LangSmith using prompt_version equal to v2 and comparison_variant equal to improved. Use comparison_suite_id to select a single execution of the suite. The baseline uses the original library-review thread IDs and has no prompt version label.
 
-Record the same timing source, model and tool counts, tokens, reported cost, answer length, and outcome when available. Check Test 7 for duplicate retrieval, source conflicts, and explicit uncertainty. Check Test 2 for a complete review naming the canonical repository when the evidence supports it.
+| Test | Tool calls | Words | Duration (s) | Verdict or behavior |
+| --- | ---: | ---: | ---: | --- |
+| LangGraph | 12 | 157 | 46.99 | Verdict withheld |
+| Follow-up | 3 | 192 | 26.63 | Comparison completed |
+| HTTPX | 6 | 118 | 35.75 | Avoid |
+| WordPress | 12 | 125 | 36.80 | Avoid |
+| Inaccessible repository | 6 | 54 | 16.92 | No verdict |
+| Unrelated request | 0 | 14 | 0.98 | Answered without tools |
+| Blessings | 9 | 108 | 35.03 | Avoid |
+| PEFT | 13 | N/A | 42.91 | No answer |
 
-| Test | Trace link | Model calls | Tool calls | LangSmith runtime | Tokens and reported cost | Words | Outcome and evidence notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 7 · PEFT | | | | | | | |
-| 2 · HTTPX | | | | | | | |
+All eight LangSmith traces were verified. All seven returned answers were within 200 words.
+
+- HTTPX selected encode/httpx, completed the review, and correctly returned **Avoid** because of its BSD-3-Clause license.
+- The follow-up retained conversation memory and reduced tool calls from seven to three.
+- LangGraph withheld its verdict because the status of an unreviewed cache-key security report could not be verified.
+- PEFT reached the recursion limit of 14 without a stop condition. The run failed with GraphRecursionError and produced no answer.
+- V2 did not reduce overall tool calls or execution time.
+
+## G. V3 comparison pending
+
+V3 adds research stopping guidance after the PEFT failure and clarifies how to use and disclose unverified security reports after the LangGraph verdict was withheld. The recursion limit stays at 14. Filter by prompt_version equal to v3 and comparison_variant equal to improved, then select the new comparison_suite_id. Record the same duration measurement and check all eight turns for answer completion, tool counts, supported verdicts, and verified traces. V3 results are pending the live Colab execution.
