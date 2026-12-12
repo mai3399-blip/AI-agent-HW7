@@ -132,3 +132,7 @@ The suite recorded 71 tool calls, 199.35 seconds, seven completed answers, and e
 - LangGraph returned **Try first** based on an official msgpack security advisory. Its response did not establish that the latest release was affected, so the verdict needs further evidence.
 - HTTPX continued to return **Avoid**.
 - Total execution time dropped from 242.01 seconds in V2 to 199.35 seconds in V3. Tool calls increased from 61 to 71.
+
+## Submitted notebook execution
+
+The notebook contains the saved outputs from a separate Colab rerun of the unchanged V4 code. The rerun's suite ID is `0e6d5ad4e8c946c082e896a3bbceebf6`. The comparison table and public trace links above describe the original V4 run. The notebook preserves the rerun's answers, measurements, and trace-readback statuses. Private LangSmith trace URLs were omitted from the public notebook. The rerun summary recorded eight answers and eight verified traces. Its follow-up was 211 words.
